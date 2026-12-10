@@ -1,8 +1,9 @@
 {
   "compilerOptions": {
     "target": "es2024",
+    "lib": ["es2024", "dom", "dom.iterable"],
     "module": "nodenext",
-    "types": ["bun"],
+    "types": ["bun", "chrome"],
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
@@ -21,5 +22,5 @@
     "skipLibCheck": true
   },
   "include": ["**/*.ts"],
-  "exclude": ["**/node_modules", "dist", "src"]
+  "exclude": ["**/node_modules", "dist"]
 }
