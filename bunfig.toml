@@ -1,0 +1,74 @@
+env = false
+telemetry = false
+
+[install]
+peer = false
+ignoreScripts = true
+# New releases wait 72 hours, long enough for a bad one to be pulled.
+minimumReleaseAge = 259200
+
+[run]
+bun = true
+silent = true
+
+[fmt]
+printWidth = 100
+singleQuote = true
+sortPackageJson = true
+# dist/ is the build. .claude/ holds agent working copies, never sources of its own.
+ignorePatterns = [".claude/**", "dist/**"]
+
+[fmt.sortImports]
+groups = ["builtin", "external", "parent", ["sibling", "index"]]
+
+
+[lint]
+typeAware = true
+denyWarnings = true
+ignorePatterns = [".claude/**", "dist/**"]
+
+[lint.categories]
+correctness = "error"
+suspicious = "error"
+perf = "error"
+
+# The conventions of AGENTS.md the groups do not hold.
+[lint.rules]
+"@typescript-eslint/naming-convention" = [
+  "error",
+  { selector = "variable", modifiers = ["const", "global"], format = [
+    "UPPER_CASE",
+    "camelCase",
+    "PascalCase",
+  ] },
+  { selector = "function", format = [], custom = { regex = "^(get|load|save|new)[A-Z]", match = false } },
+]
+"@typescript-eslint/strict-boolean-expressions" = "error"
+"bun/no-restricted-text" = ["error", {
+  patterns = [{
+    pattern = "[\u2013\u2014\u2018\u2019\u201C\u201D\u2026\u2190-\u21FF]",
+    message = "ASCII punctuation: ' and \", -, ... and > (AGENTS.md); a glyph the UI draws is an escape.",
+  }],
+}]
+"bun:test/consistent-test-it" = ["error", { fn = "test", withinDescribe = "test" }]
+"bun:test/no-restricted-matchers" = [
+  "error",
+  { toStrictEqual = "toEqual is the one equality matcher." },
+]
+"import/extensions" = ["error", "always", { ignorePackages = true }]
+"no-restricted-syntax" = [
+  "error",
+  {
+    selector = "Program > VariableDeclaration > VariableDeclarator:not([id.typeAnnotation]) > ArrowFunctionExpression",
+    message = "A module-level function is a function declaration.",
+  },
+  {
+    selector = "Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator:not([id.typeAnnotation]) > ArrowFunctionExpression",
+    message = "A module-level function is a function declaration.",
+  },
+]
+
+# Theme switches run one at a time: a replacement is enabled only once the current theme is parked.
+[[lint.overrides]]
+files = ["src/controller.ts"]
+rules = { "no-await-in-loop" = "off" }

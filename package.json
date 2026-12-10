@@ -1,0 +1,35 @@
+{
+  "name": "catppuccin-auto-switch",
+  "description": "An unofficial browser extension that switches Catppuccin's Chrome themes, Latte and a dark flavour, with the appearance",
+  "type": "module",
+  "scripts": {
+    "build": "bun run --sequential build:clean build:bundle build:copy",
+    "build:bundle": "bun build src/background.ts src/popup.html src/offscreen.html --outdir dist --target browser --splitting --minify --entry-naming '[name].[ext]'",
+    "build:clean": "rm -rf dist",
+    "build:copy": "cp -R src/manifest.json src/icons LICENSE dist/",
+    "pack": "bun run --sequential build pack:clean pack:zip",
+    "pack:clean": "rm -f catppuccin-auto-switch.zip",
+    "pack:zip": "cd dist && zip -r -X ../catppuccin-auto-switch.zip . -x '.*'",
+    "check": "bun run check:format && bun run check:lint && bun run check:markdown && bun run check:knip && bun run check:types && bun run check:tests",
+    "check:format": "bun fmt --check",
+    "check:knip": "knip",
+    "check:lint": "bun lint",
+    "check:markdown": "markdownlint-cli2 '**/*.md'",
+    "check:tests": "bun test --only-failures --parallel",
+    "check:types": "bun check --no-script -p . && bun check --no-script -p src",
+    "fix": "bun run --sequential --no-exit-on-error fix:lint fix:markdown fix:format",
+    "fix:format": "bun fmt",
+    "fix:lint": "bun lint --fix",
+    "fix:markdown": "markdownlint-cli2 --fix '**/*.md'",
+    "test": "bun test --parallel"
+  },
+  "devDependencies": {
+    "@catppuccin/palette": "^1.8.0",
+    "@types/bun": "1.4.5",
+    "@types/chrome": "^0.3.10",
+    "knip": "^6.53.0",
+    "markdownlint-cli2": "^0.24.2",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "bun@1.4.6"
+}

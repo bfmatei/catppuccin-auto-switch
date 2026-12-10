@@ -1,0 +1,12 @@
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD024": { "siblings_only": true },
+    "MD033": { "allowed_elements": ["picture", "source", "img"] },
+    "MD040": { "allowed_languages": ["sh", "text"] },
+    "MD060": false,
+  },
+  "gitignore": false,
+  "ignores": [".claude/**", "dist/**", "**/node_modules/**"],
+}

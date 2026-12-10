@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Catppuccin Auto Switch",
+  "version": "1.0.0",
+  "description": "Switches Catppuccin's Latte and Frappé, Macchiato or Mocha themes with the browser's appearance. Unofficial: not made by Catppuccin.",
+  "minimum_chrome_version": "155",
+  "permissions": ["alarms", "management", "offscreen", "storage"],
+  "icons": {
+    "16": "icons/light-16.png",
+    "32": "icons/light-32.png",
+    "48": "icons/light-48.png",
+    "128": "icons/light-128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Catppuccin Auto Switch",
+    "default_icon": { "16": "icons/light-16.png", "32": "icons/light-32.png" },
+    "default_popup": "popup.html"
+  }
+}

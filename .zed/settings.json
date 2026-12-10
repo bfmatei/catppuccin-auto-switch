@@ -1,0 +1,60 @@
+{
+  "languages": {
+    "CSS": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": { "command": "bun", "arguments": ["fmt", "--stdin-filepath", "{buffer_path}"] }
+      }
+    },
+    "HTML": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": { "command": "bun", "arguments": ["fmt", "--stdin-filepath", "{buffer_path}"] }
+      }
+    },
+    "JavaScript": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": { "command": "bun", "arguments": ["fmt", "--stdin-filepath", "{buffer_path}"] }
+      },
+      "code_actions_on_format": { "source.fixAll.eslint": false }
+    },
+    "JSON": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": { "command": "bun", "arguments": ["fmt", "--stdin-filepath", "{buffer_path}"] }
+      }
+    },
+    "JSONC": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": { "command": "bun", "arguments": ["fmt", "--stdin-filepath", "{buffer_path}"] }
+      }
+    },
+    "Markdown": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": { "command": "bun", "arguments": ["fmt", "--stdin-filepath", "{buffer_path}"] }
+      }
+    },
+    "TOML": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": { "command": "bun", "arguments": ["fmt", "--stdin-filepath", "{buffer_path}"] }
+      }
+    },
+    "TypeScript": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": { "command": "bun", "arguments": ["fmt", "--stdin-filepath", "{buffer_path}"] }
+      },
+      "code_actions_on_format": { "source.fixAll.eslint": false }
+    },
+    "YAML": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": { "command": "bun", "arguments": ["fmt", "--stdin-filepath", "{buffer_path}"] }
+      }
+    }
+  }
+}

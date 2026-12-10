@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catppuccin Auto Switch</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header>
+      <picture>
+        <source srcset="./icons/dark-128.png" media="(prefers-color-scheme: dark)" />
+        <img class="mark" src="./icons/light-128.png" alt="" />
+      </picture>
+      <div>
+        <h1>Auto Switch</h1>
+        <p>Catppuccin Latte + Frappé, Macchiato or Mocha</p>
+      </div>
+    </header>
+    <form id="modes">
+      <fieldset>
+        <legend>Browser appearance</legend>
+        <label
+          ><input type="radio" name="mode" value="auto" checked /><span
+            >Auto<small>Follows the browser's appearance</small></span
+          ></label
+        >
+        <label
+          ><input type="radio" name="mode" value="light" /><span
+            >Light<small>Always Catppuccin Latte</small></span
+          ></label
+        >
+        <label
+          ><input type="radio" name="mode" value="dark" /><span
+            >Dark<small id="dark-name">Always Catppuccin Mocha</small></span
+          ></label
+        >
+      </fieldset>
+      <label class="flavor"
+        ><span>Dark flavour</span
+        ><select id="flavor" name="flavor">
+          <option value="frappe">Frappé</option>
+          <option value="macchiato">Macchiato</option>
+          <option value="mocha" selected>Mocha</option>
+        </select></label
+      >
+    </form>
+    <section class="status" aria-live="polite">
+      <h2 id="state-title">Checking themes...</h2>
+      <p id="state-description"></p>
+      <ul id="theme-list"></ul>
+      <p id="detected" class="muted"></p>
+      <p id="error" class="error" hidden></p>
+    </section>
+    <button id="refresh" type="button">Check again</button>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

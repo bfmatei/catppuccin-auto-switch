@@ -1,0 +1,180 @@
+@import '@catppuccin/palette/css/catppuccin.css';
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(var(--ctp-latte-mantle), var(--ctp-mocha-mantle));
+  --panel: light-dark(var(--ctp-latte-base), var(--ctp-mocha-base));
+  --text: light-dark(var(--ctp-latte-text), var(--ctp-mocha-text));
+  --muted: light-dark(var(--ctp-latte-subtext0), var(--ctp-mocha-subtext0));
+  --line: light-dark(var(--ctp-latte-surface0), var(--ctp-mocha-surface0));
+  --accent: light-dark(var(--ctp-latte-mauve), var(--ctp-mocha-mauve));
+  --error: light-dark(var(--ctp-latte-red), var(--ctp-mocha-red));
+  --selected: color-mix(in srgb, var(--accent) 12%, var(--panel));
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 354px;
+  margin: 0;
+  padding: 22px;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    13px/1.5 system-ui,
+    sans-serif;
+}
+
+header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.mark {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+h1 {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+  line-height: 1.15;
+  margin: 0;
+}
+
+header p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 9px;
+  font-weight: 650;
+}
+
+label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--panel);
+}
+
+label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--selected);
+}
+
+input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.flavor {
+  margin: 12px 0 0;
+}
+
+select {
+  margin-left: auto;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+label span {
+  font-weight: 600;
+}
+
+small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.status {
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+p {
+  margin: 6px 0;
+}
+
+ul {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+  font-size: 12px;
+}
+
+li span:last-child,
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--error);
+  overflow-wrap: anywhere;
+}
+
+button {
+  width: 100%;
+  padding: 8px;
+  margin-top: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--selected);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
