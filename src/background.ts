@@ -265,11 +265,15 @@ function onMessage(
 
       return false;
 
-    default:
-      void answerPopup(route, sendResponse);
-
-      return true;
+    case 'flavor':
+    case 'mode':
+    case 'status':
+      break;
   }
+
+  void answerPopup(route, sendResponse);
+
+  return true;
 }
 
 chrome.alarms.onAlarm.addListener((alarm) => {

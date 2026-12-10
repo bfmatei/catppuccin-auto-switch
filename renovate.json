@@ -8,37 +8,25 @@
   "constraints": {
     "bun": "^1"
   },
+  "timezone": "Europe/Bucharest",
   "schedule": ["* 0-5 * * 1"],
   "packageRules": [
     {
-      "description": "npm: a release 3 days old, as bunfig.toml's minimumReleaseAge asks of bun add",
-      "matchManagers": ["bun"],
+      "description": "npm and Actions: a release 3 days old, as bunfig.toml's minimumReleaseAge asks of bun add; an action is merged by hand, since it runs with the repository's write token",
+      "matchManagers": ["bun", "github-actions"],
       "minimumReleaseAge": "3 days"
     },
     {
-      "description": "npm's minor and patch updates in one pull request, which Renovate merges once the check workflow passes",
+      "description": "npm's minor and patch updates, packageManager's Bun and @types/bun among them, in one pull request, which Renovate merges once the check workflow passes",
       "matchManagers": ["bun"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "npm minor and patch updates",
       "automerge": true
     },
     {
-      "description": "Bun, the release packageManager names and the check workflow installs, and its types in one pull request, merged by hand, since the Mac's Bun moves with it",
-      "matchManagers": ["bun"],
-      "matchDepNames": ["bun", "@types/bun"],
-      "groupName": "Bun",
-      "automerge": false
-    },
-    {
       "description": "A major waits for its box in the Dependency Dashboard",
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
-    },
-    {
-      "description": "Actions: a release 3 days old, merged by hand, since an action runs with the repository's write token",
-      "matchManagers": ["github-actions"],
-      "minimumReleaseAge": "3 days",
-      "automerge": false
     }
   ]
 }

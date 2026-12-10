@@ -71,7 +71,7 @@ Open `chrome://extensions`, turn on Developer mode, choose Load unpacked and pic
 | `bun run fix`   | Formats the files and applies the lint fixes.                                                                           |
 | `bun run test`  | Runs the tests.                                                                                                         |
 
-Bun is the release `packageManager` names in `package.json`. [AGENTS.md](AGENTS.md) holds the layout and the rules.
+Bun is a canary build (`bun upgrade --canary`), as `bun lint` ships in no release yet. [AGENTS.md](AGENTS.md) holds the layout and the rules.
 
 ## Licence
 

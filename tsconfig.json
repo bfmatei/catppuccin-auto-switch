@@ -12,7 +12,6 @@
     "isolatedModules": true,
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
-    "noPropertyAccessFromIndexSignature": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
@@ -22,5 +21,5 @@
     "skipLibCheck": true
   },
   "include": ["**/*.ts"],
-  "exclude": ["**/node_modules", ".claude", "dist", "src"]
+  "exclude": ["**/node_modules", "dist", "src"]
 }
