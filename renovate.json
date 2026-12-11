@@ -9,7 +9,7 @@
     "bun": "^1"
   },
   "timezone": "Europe/Bucharest",
-  "schedule": ["* 0-5 * * 1"],
+  "schedule": ["* 4-9 * * *"],
   "packageRules": [
     {
       "description": "npm and Actions: a release 3 days old, as bunfig.toml's minimumReleaseAge asks of bun add; an action is merged by hand, since it runs with the repository's write token",
