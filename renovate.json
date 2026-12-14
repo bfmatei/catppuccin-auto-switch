@@ -17,6 +17,11 @@
       "minimumReleaseAge": "3 days"
     },
     {
+      "description": "Renovate does not read individual versions from bun.lock, so bump the range even when it already allows the update",
+      "matchManagers": ["bun"],
+      "rangeStrategy": "bump"
+    },
+    {
       "description": "npm's minor and patch updates, packageManager's Bun and @types/bun among them, in one pull request, which Renovate merges once the check workflow passes",
       "matchManagers": ["bun"],
       "matchUpdateTypes": ["minor", "patch"],
