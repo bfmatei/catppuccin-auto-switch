@@ -22,6 +22,7 @@ Catppuccin Auto Switch: an unofficial Chromium extension that turns on Catppucci
 - **One theme at a time.** A replacement is enabled only once the current theme is parked; the controller's tests fail if two are ever on together. `controller.ts` takes `chrome.management` as a parameter, so its tests run under Bun.
 - **The appearance is asked for, not only heard.** `background.ts` asks the offscreen document again on every alarm (every 30 seconds) and every window focus, and reconciles when the answer differs.
 - **A visible change bumps the version** in `src/manifest.json`: the browser runs the old service worker until Reload is pressed.
+- **A version bump on `main` publishes it.** Once `check` passes, the workflow's `deploy` job runs `scripts/deploy.ts`, which submits the package to the Chrome Web Store for review when `src/manifest.json`'s version is newer than the store's, and fails while another version is in review.
 - **Colours are Catppuccin's, by name**, from `@catppuccin/palette`'s CSS: Mocha in the dark and Latte in the light by `light-dark()`, Mauve as the accent. Never a hex value.
 - **The icons are static**: `src/icons/<variant>-<size>.png` at 16, 32, 48 and 128 pixels, Catppuccin's dark logo (`assets/logos/exports/1544x1544_circle.png` in catppuccin/catppuccin) and its Latte logo (`latte_circle.png`), each resized with `sips -z <size> <size>`. `src/icons/LICENSE` stays with them.
 - **Unofficial, and said so**: the name, the README and the manifest's description never suggest that Catppuccin made or supports it.

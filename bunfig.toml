@@ -163,3 +163,8 @@ rules = { "no-console" = "off" }
 [[lint.overrides]]
 files = ["src/controller.ts"]
 rules = { "no-await-in-loop" = "off" }
+
+# The deploy script reports what it did in the CI log.
+[[lint.overrides]]
+files = ["scripts/deploy.ts"]
+rules = { "no-console" = "off" }

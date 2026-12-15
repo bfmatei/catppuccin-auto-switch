@@ -10,6 +10,8 @@
     "pack": "bun run --sequential build pack:clean pack:zip",
     "pack:clean": "rm -f catppuccin-auto-switch.zip",
     "pack:zip": "cd dist && zip -r -X ../catppuccin-auto-switch.zip . -x '.*'",
+    "deploy": "bun run --sequential pack deploy:submit",
+    "deploy:submit": "bun scripts/deploy.ts",
     "check": "bun run check:format && bun run check:lint && bun run check:markdown && bun run check:knip && bun run check:types && bun run check:tests",
     "check:format": "bun fmt --check",
     "check:knip": "knip",
