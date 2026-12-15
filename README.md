@@ -12,7 +12,7 @@ Switches Catppuccin's Chrome themes with the browser's appearance: [Latte][latte
 
 ## Setup
 
-1. Install Catppuccin Auto Switch from the Chrome Web Store, or build it (below).
+1. Install Catppuccin Auto Switch from the [Chrome Web Store][store], or build it (below).
 2. In its popup, choose the dark flavour, install that flavour's theme and wait for the popup to show it "Ready".
 3. Install [Catppuccin Latte][latte]. Switching starts once both themes are there.
 
@@ -94,6 +94,7 @@ To run `bun run deploy` by hand, set the two IDs and `CWS_ACCESS_TOKEN` to the o
 MIT: see [LICENSE](LICENSE). The themes and the logo in `src/icons/` are Catppuccin's, the logo under its MIT licence in [src/icons/LICENSE](src/icons/LICENSE), which the build copies into the extension. The popup's colours come from [@catppuccin/palette](https://github.com/catppuccin/palette).
 
 [dashboard]: https://chrome.google.com/webstore/devconsole
+[store]: https://chromewebstore.google.com/detail/catppuccin-auto-switch/maliigfbfppgdnpehanjabbgpokcejlh
 [latte]: https://chrome.google.com/webstore/detail/catppuccin-chrome-theme-l/jhjnalhegpceacdhbplhnakmkdliaddd
 [frappe]: https://chrome.google.com/webstore/detail/catppuccin-chrome-theme-f/olhelnoplefjdmncknfphenjclimckaf
 [macchiato]: https://chrome.google.com/webstore/detail/catppuccin-chrome-theme-m/cmpdlhmnmjhihmcfnigoememnffkimlk
