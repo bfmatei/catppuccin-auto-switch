@@ -29,7 +29,7 @@
     "@catppuccin/palette": "^1.8.0",
     "@types/bun": "1.4.5",
     "@types/chrome": "^0.3.10",
-    "knip": "^6.55.0",
+    "knip": "^6.56.0",
     "markdownlint-cli2": "^0.24.2",
     "typescript": "^7.0.2"
   },
