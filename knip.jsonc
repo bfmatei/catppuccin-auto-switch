@@ -3,5 +3,4 @@
   "entry": ["src/{background,offscreen,popup}.ts", "test/*.test.ts"],
   "project": ["{scripts,src,test}/**/*.ts"],
   "ignoreDependencies": ["@catppuccin/palette", "@types/chrome"],
-  "ignoreBinaries": ["lint"],
 }
